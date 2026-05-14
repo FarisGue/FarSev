@@ -1,4 +1,13 @@
+const AUTH_STORAGE_KEY = "farsev-user";
+const LOGIN_PAGE = "login.html";
+const ACCUEIL_PAGE = "accueil.html";
+const PROTECTED_PAGES = ["accueil.html", "home.html", "services.html", "about.html", "contact.html"];
+
 document.addEventListener("DOMContentLoaded", () => {
+  if (handleAuthGate()) {
+    return;
+  }
+
   setupNavigation();
   setupYear();
   setupContactForm();
@@ -6,6 +15,23 @@ document.addEventListener("DOMContentLoaded", () => {
   setupAccordion();
   setupRevealAnimations();
 });
+
+function handleAuthGate() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const isLoggedIn = sessionStorage.getItem(AUTH_STORAGE_KEY);
+
+  if (currentPage === "index.html") {
+    window.location.replace(isLoggedIn ? ACCUEIL_PAGE : LOGIN_PAGE);
+    return true;
+  }
+
+  if (PROTECTED_PAGES.includes(currentPage) && !isLoggedIn) {
+    window.location.replace(LOGIN_PAGE);
+    return true;
+  }
+
+  return false;
+}
 
 function setupNavigation() {
   const toggle = document.querySelector(".nav-toggle");
@@ -85,6 +111,8 @@ function setupLoginForm() {
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value.trim();
     const feedback = form.querySelector("[data-feedback]");
+    const validEmail = "admin@gmail.com";
+    const validPassword = "123456";
 
     if (!email || !password) {
       setFeedback(feedback, "Email et mot de passe obligatoires.", "error");
@@ -101,9 +129,18 @@ function setupLoginForm() {
       return;
     }
 
-    localStorage.setItem("farsev-user", email);
-    setFeedback(feedback, "Connexion validee pour cette maquette.", "success");
+    if (email !== validEmail || password !== validPassword) {
+      setFeedback(feedback, "Email ou mot de passe incorrect.", "error");
+      return;
+    }
+
+    sessionStorage.setItem(AUTH_STORAGE_KEY, email);
+    setFeedback(feedback, "Connexion validee. Redirection vers l'accueil...", "success");
     form.reset();
+
+    window.setTimeout(() => {
+      window.location.href = ACCUEIL_PAGE;
+    }, 700);
   });
 }
 
