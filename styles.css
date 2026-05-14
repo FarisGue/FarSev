@@ -223,6 +223,12 @@ textarea {
   transform: translateY(-1px);
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+  transform: none;
+}
+
 .btn.primary {
   color: white;
   background: var(--teal);
@@ -615,6 +621,13 @@ textarea {
   gap: 8px;
 }
 
+.hidden-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-row label {
   font-weight: 800;
 }
@@ -733,6 +746,23 @@ textarea {
 .form-options a {
   color: var(--teal-dark);
   font-weight: 800;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
 }
 
 .checkbox-line {

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription | FarSev Conseil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="login.html" aria-label="FarSev Conseil">
+      <span class="brand-mark">FS</span>
+      <span>FarSev Conseil</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="main-navigation">
+      <a href="accueil.html">Accueil</a>
+      <a href="home.html">Tableau de bord</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">A propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="login-link" href="login.html">Connexion</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-shell">
+      <div class="auth-copy" data-animate>
+        <p class="eyebrow">Nouveau compte</p>
+        <h1>Inscrivez-vous pour acceder a votre espace conseil.</h1>
+        <p>
+          Creez un compte client pour retrouver vos demandes, vos messages et votre suivi FarSev.
+        </p>
+      </div>
+
+      <form class="form-card auth-card" data-register-form novalidate data-animate>
+        <h2>Inscription</h2>
+
+        <div class="form-row">
+          <label for="register-name">Nom complet</label>
+          <input id="register-name" name="name" type="text" placeholder="Votre nom" required>
+        </div>
+
+        <div class="form-row">
+          <label for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" placeholder="vous@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="register-password">Mot de passe</label>
+          <input id="register-password" name="password" type="password" placeholder="Minimum 6 caracteres" minlength="6" required>
+        </div>
+
+        <div class="form-row">
+          <label for="register-confirm">Confirmer le mot de passe</label>
+          <input id="register-confirm" name="confirmPassword" type="password" placeholder="Repeter le mot de passe" minlength="6" required>
+        </div>
+
+        <button class="btn primary full" type="submit">Creer mon compte</button>
+        <a class="btn secondary full" href="login.html">J'ai deja un compte</a>
+        <p class="form-feedback" data-feedback role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span data-year></span> FarSev Conseil. Tous droits reserves.</p>
+      <div>
+        <a href="about.html">A propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html">Inscription</a>
+        <a href="login.html">Connexion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
