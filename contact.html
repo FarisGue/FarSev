@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | FarSev Conseil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FarSev Conseil">
+      <span class="brand-mark">FS</span>
+      <span>FarSev Conseil</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="main-navigation">
+      <a href="index.html">Accueil</a>
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="login-link" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container narrow" data-animate>
+        <p class="eyebrow">Contact</p>
+        <h1>Expliquez-nous votre besoin, nous revenons vers vous rapidement.</h1>
+        <p>Un projet, une question, une decision difficile a prendre: envoyez votre message a FarSev Conseil.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <form class="form-card" data-contact-form novalidate data-animate>
+          <div class="form-row">
+            <label for="name">Nom complet</label>
+            <input id="name" name="name" type="text" placeholder="Votre nom" required>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="vous@example.com" required>
+          </div>
+
+          <div class="form-row">
+            <label for="subject">Sujet</label>
+            <select id="subject" name="subject" required>
+              <option value="">Choisir un sujet</option>
+              <option>Conseil strategie</option>
+              <option>Conseil digital</option>
+              <option>Organisation</option>
+              <option>Accompagnement projet</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Decrivez votre besoin" required></textarea>
+          </div>
+
+          <button class="btn primary full" type="submit">Envoyer le message</button>
+          <p class="form-feedback" data-feedback role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-panel" data-animate>
+          <p class="eyebrow">Coordonnees</p>
+          <h2>Restons en contact</h2>
+          <ul class="contact-list">
+            <li><strong>Email</strong><span>contact@farsev-conseil.com</span></li>
+            <li><strong>Telephone</strong><span>+212 600 000 000</span></li>
+            <li><strong>Adresse</strong><span>Casablanca, Maroc</span></li>
+            <li><strong>Horaires</strong><span>Lundi - Vendredi, 9h00 - 18h00</span></li>
+          </ul>
+          <div class="map-box" aria-label="Localisation FarSev Conseil">
+            <span>Casablanca</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span data-year></span> FarSev Conseil. Tous droits reserves.</p>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

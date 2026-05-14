@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | FarSev Conseil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FarSev Conseil">
+      <span class="brand-mark">FS</span>
+      <span>FarSev Conseil</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="main-navigation">
+      <a href="index.html">Accueil</a>
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="login-link" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-shell">
+      <div class="auth-copy" data-animate>
+        <p class="eyebrow">Espace client</p>
+        <h1>Connectez-vous a votre suivi conseil.</h1>
+        <p>
+          Retrouvez vos demandes, vos documents et les prochaines actions prevues avec votre conseiller.
+        </p>
+      </div>
+
+      <form class="form-card auth-card" data-login-form novalidate data-animate>
+        <h2>Login</h2>
+        <div class="form-row">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" placeholder="vous@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="login-password">Mot de passe</label>
+          <input id="login-password" name="password" type="password" placeholder="Votre mot de passe" minlength="6" required>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-line">
+            <input type="checkbox" name="remember">
+            <span>Rester connecte</span>
+          </label>
+          <a href="contact.html">Besoin d'aide ?</a>
+        </div>
+
+        <button class="btn primary full" type="submit">Se connecter</button>
+        <p class="form-feedback" data-feedback role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span data-year></span> FarSev Conseil. Tous droits reserves.</p>
+      <div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
